@@ -282,11 +282,25 @@ function renderHome() {
   renderLatest();
 }
 
+// The top spot takes turns showing the original games.
+const FEATURED = ['tclark-is-watching', 'five-nights-at-tclarks'];
+const HERO_SECONDS = 7;
+let heroIdx = 0, heroHover = false;
+setInterval(() => {
+  const hero = $('#hero');
+  if (!hero || heroHover || document.hidden) return;
+  hero.classList.add('fading');
+  setTimeout(() => { heroIdx = (heroIdx + 1) % FEATURED.length; renderHero(); hero.classList.remove('fading'); }, 350);
+}, HERO_SECONDS * 1000);
 function renderHero() {
   const hero = $('#hero');
   if (!hero) return;
-  const g = newest();
+  hero.onmouseenter = () => { heroHover = true; };
+  hero.onmouseleave = () => { heroHover = false; };
+  const g = byId(FEATURED[heroIdx]) || newest();
+  const dots = FEATURED.map((id, i) => `<button type="button" class="hero-dot ${i === heroIdx ? 'on' : ''}" data-hero="${i}" aria-label="Show ${esc(byId(id).title)}"></button>`).join('');
   hero.innerHTML = `
+    <div class="hero-dots">${dots}</div>
     <div class="hero-text">
       ${g.label ? `<span class="label">${esc(g.label)}</span>` : ''}
       <h1>${esc(g.title)}</h1>
@@ -537,6 +551,8 @@ async function renderComments(g) {
 
 /* ---------- global events ---------- */
 document.addEventListener('click', e => {
+  const dot = e.target.closest('[data-hero]');
+  if (dot) { heroIdx = +dot.dataset.hero; renderHero(); return; }
   const f = e.target.closest('[data-fav]');
   if (f) {
     e.preventDefault();
