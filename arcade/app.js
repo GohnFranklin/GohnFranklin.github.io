@@ -76,6 +76,16 @@ const favs = new Set(store.get('favs', []));
 
 function s(id) { return stats[id] || { sum: 0, count: 0, plays: 0, comments: 0 }; }
 function avg(id) { const x = s(id); return x.count ? x.sum / x.count : 0; }
+// Like most stores and game sites: the score only shows once a game has a few ratings,
+// and "Top rated" ranks by a weighted score (IMDb-style) so one 5★ can't beat fifty 4.5★.
+const MIN_RATINGS = 3;
+const PLAY_FIRST = 60; // seconds of play before the stars unlock (the backend checks this too)
+const hasScore = id => s(id).count >= MIN_RATINGS;
+function weighted(id) {
+  const all = Object.values(stats), n = all.reduce((t, x) => t + x.count, 0);
+  const mean = n ? all.reduce((t, x) => t + x.sum, 0) / n : 3, x = s(id), C = 5;
+  return (x.sum + C * mean) / (x.count + C);
+}
 function starsHtml(a) {
   let h = '<span class="stars" aria-label="' + a.toFixed(1) + ' out of 5 stars">';
   for (let i = 1; i <= 5; i++) h += '<span class="' + (a >= i - 0.25 ? 'f' : '') + '">★</span>';
@@ -100,7 +110,7 @@ function toast(msg) {
 function metaLine(g) {
   if (!statsLoaded) return '';
   const x = s(g.id), parts = [];
-  if (x.count) parts.push('★ ' + avg(g.id).toFixed(1));
+  if (hasScore(g.id)) parts.push('★ ' + avg(g.id).toFixed(1));
   parts.push(plural(x.plays, 'play'));
   if (x.comments) parts.push(plural(x.comments, 'comment'));
   return parts.join(' · ');
@@ -184,7 +194,7 @@ function filtered() {
   const by = {
     newest: (a, b) => (b.updated || b.added).localeCompare(a.updated || a.added),
     popular: (a, b) => s(b.id).plays - s(a.id).plays,
-    rated: (a, b) => avg(b.id) - avg(a.id) || s(b.id).count - s(a.id).count,
+    rated: (a, b) => weighted(b.id) - weighted(a.id) || s(b.id).count - s(a.id).count,
     az: (a, b) => a.title.localeCompare(b.title)
   };
   return list.sort(by[view.sort] || by.newest);
@@ -345,7 +355,7 @@ function renderGame(g) {
     </section>`;
 
   $('#splash').onclick = () => startGame(g);
-  $('#fsBtn').onclick = () => { window.open(g.url + '?fs=1', '_blank'); countPlay(g); };
+  $('#fsBtn').onclick = () => { window.open(g.url + '?fs=1', '_blank'); countPlay(g); if (!store.get('playedAt.' + g.id)) { store.set('playedAt.' + g.id, Date.now()); renderRating(g); } };
   $('#theaterBtn').onclick = () => { if (!$('#player iframe')) startGame(g); openTheater(); };
   $('#theaterClose').onclick = closeTheater;
   $('#reloadBtn').onclick = () => { const f = $('#player iframe'); if (f) { f.src = f.src; toast('Game restarted'); } else startGame(g); };
@@ -361,10 +371,12 @@ function startGame(g) {
   p.innerHTML = `<iframe src="${g.url}" title="${esc(g.title)}" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>`;
   $('iframe', p).focus();
   countPlay(g);
+  if (!store.get('playedAt.' + g.id)) { store.set('playedAt.' + g.id, Date.now()); renderRating(g); }
 }
 function countPlay(g) {
   const key = 'played.' + g.id;
-  try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) { /* ignore */ }
+  // The first play always reaches the server, since that is what unlocks rating.
+  try { if (sessionStorage.getItem(key) && store.get('playedAt.' + g.id)) return; sessionStorage.setItem(key, '1'); } catch (e) { /* ignore */ }
   if (!API_URL) return;
   apiPost({ action: 'play', game: g.id }).then(d => { if (d.ok) { absorb(d); renderInfo(g); } }).catch(() => {});
 }
@@ -392,20 +404,27 @@ function renderRating(g) {
   el.innerHTML = `
     <h3>Rating</h3>
     <div class="rating-big">
-      <span class="num">${x.count ? a.toFixed(1) : '–'}</span>
-      <div>${starsHtml(a)}<div class="muted">${statsLoaded ? (x.count ? plural(x.count, 'rating') : 'No ratings yet') : 'Loading…'}</div></div>
-    </div>
+      <span class="num">${hasScore(g.id) ? a.toFixed(1) : '–'}</span>
+      <div>${starsHtml(hasScore(g.id) ? a : 0)}<div class="muted">${!statsLoaded ? 'Loading…' : hasScore(g.id) ? plural(x.count, 'rating') : x.count ? plural(x.count, 'rating') + ', score shows at ' + MIN_RATINGS : 'No ratings yet'}</div></div>
+    </div>`;
+  const started = store.get('playedAt.' + g.id, 0), wait = started ? Math.ceil(PLAY_FIRST - (Date.now() - started) / 1000) : PLAY_FIRST;
+  if (!started || wait > 0) {
+    el.insertAdjacentHTML('beforeend', `<p class="note">${started ? 'Keep playing. You can rate this game in ' + wait + 's.' : 'Play the game for a minute to rate it.'}</p>`);
+    if (started) { clearTimeout(renderRating.timer); renderRating.timer = setTimeout(() => renderRating(g), Math.min(wait, 5) * 1000); }
+    return;
+  }
+  el.insertAdjacentHTML('beforeend', `
     <p class="rate-label">${mine ? 'Your rating (tap to change)' : 'Rate this game'}</p>
     <div class="star-input" role="radiogroup" aria-label="Your rating">
       ${[5, 4, 3, 2, 1].map(n => `<button type="button" data-star="${n}" class="${mine >= n ? 'on' : ''}" aria-label="${n} star${n > 1 ? 's' : ''}">★</button>`).join('')}
-    </div>`;
+    </div>`);
   $$('[data-star]', el).forEach(b => b.onclick = async () => {
     const n = +b.dataset.star;
-    store.set('rated.' + g.id, n);
     $$('[data-star]', el).forEach(x => x.classList.toggle('on', +x.dataset.star <= n));
     try {
       const d = await apiPost({ action: 'rate', game: g.id, stars: n });
-      if (!d.ok) throw new Error(d.error);
+      if (!d.ok) { toast(d.error || 'Could not save your rating. Try again.'); return renderRating(g); }
+      store.set('rated.' + g.id, n);
       absorb(d);
       renderRating(g);
       toast('Thanks for rating');
