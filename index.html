@@ -3,9 +3,16 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity Web Player | TClark Game</title>
+    <title>TClark is Watching</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
+    <!-- Site tweaks (re-add after a new Unity export): fit the game to the window, dark footer, fullscreen helper. -->
+    <style>
+      html, body { height: 100%; background: #0b0b0a; overflow: hidden; }
+      #unity-footer { background: #0b0b0a; color: #ece3cb; }
+      #unity-build-title { color: #ece3cb; font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 15px; }
+    </style>
+    <script src="fullscreen-helper.js"></script>
   </head>
   <body>
     <div id="unity-container" class="unity-desktop">
@@ -20,7 +27,7 @@
       <div id="unity-footer">
         <div id="unity-logo-title-footer"></div>
         <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">TClark Game</div>
+        <div id="unity-build-title">TClark is Watching</div>
       </div>
     </div>
     <script>
@@ -106,6 +113,7 @@
         // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
         canvas.style.width = "960px";
         canvas.style.height = "600px";
+        if (window.tclarkFit) window.tclarkFit();
       }
 
       document.querySelector("#unity-loading-bar").style.display = "block";
@@ -118,7 +126,7 @@
               }).then((unityInstance) => {
                 document.querySelector("#unity-loading-bar").style.display = "none";
                 document.querySelector("#unity-fullscreen-button").onclick = () => {
-                  unityInstance.SetFullscreen(1);
+                  window.tclarkFullscreen();
                 };
 
               }).catch((message) => {
