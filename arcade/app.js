@@ -509,6 +509,8 @@ document.addEventListener('keydown', e => {
 window.addEventListener('hashchange', route);
 
 /* ---------- start ---------- */
+// Inside the Google Site, its own top bar already shows the name, so ours hides it.
+if (window.self !== window.top) document.documentElement.classList.add("embedded");
 const startId = new URLSearchParams(location.search).get('game');
 if (startId && byId(startId) && !location.hash) history.replaceState(null, '', '#/game/' + startId);
 updateFavCount();

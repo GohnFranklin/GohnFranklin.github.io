@@ -62,6 +62,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   padding: 8px 10px;
 }
 .search:focus { outline: none; border-color: #777; }
+.embedded .brand { display: none; }
+.embedded .search { margin-right: auto; }
 .nav-btn {
   font: 500 13px var(--sans);
   color: #b9b9b9;
