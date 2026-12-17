@@ -8,6 +8,25 @@ const SITE_URL = 'https://sites.google.com/view/cool-stuff-123';
 // To add a game, copy one of these blocks and fill it in.
 const GAMES = [
   {
+    id: 'ward-13',
+    title: 'Ward 13',
+    url: 'https://gohnfranklin.github.io/ward-13/',
+    page: 'ward-13',
+    cover: 'img/ward13.jpg',
+    accent: '#e03131',
+    tags: ['Horror', 'Shooter', 'Co-op'],
+    badge: 'New',
+    featured: true,
+    added: '2026-12-15',
+    version: 'v1',
+    engine: 'Three.js 3D',
+    aspect: '16 / 9',
+    tagline: 'Find the missing posters and survive in WARD 13.',
+    about: 'The hospital closed in 1994. Something never left. You wake on the third floor, and the only way out is the front door on the ground floor. Find all ten MISSING posters, then escape through the green EXIT to unlock Level 2: the caves.',
+    features: ['Two levels: the hospital and the caves', 'Hide in lockers and crouch to stay silent', 'Shop for weapons with the coins you find', 'Co-op: host a room and play with friends'],
+    controls: [['W A S D', 'Move'], ['Mouse / Arrows', 'Look around'], ['Shift', 'Sprint (loud)'], ['C', 'Crouch (quiet)'], ['G', 'Enter or leave a locker'], ['F', 'Flashlight'], ['E / Click', 'Fire'], ['1 – 4', 'Switch weapon'], ['R', 'Reload'], ['B', 'Shop'], ['T / G', 'Take a poster'], ['M', 'Lock the mouse'], ['Esc', 'Pause']]
+  },
+  {
     id: 'tclark-is-watching',
     title: 'TClark is Watching',
     url: 'https://gohnfranklin.github.io/',
@@ -52,6 +71,7 @@ const GAMES = [
 const UPDATES = [
   { date: '2026-12-16', game: 'five-nights-at-tclarks', title: "Five Nights at TClark's v1.2.2", text: 'Custom Night, an ending video after Night 5, number keys for cameras and a new threat: Bonomi.' },
   { date: '2026-12-16', title: 'The Arcade is open', text: 'A brand new home for every game, with search, ratings, comments, favorites and one-click fullscreen.' },
+  { date: '2026-12-15', game: 'ward-13', title: 'Ward 13 launches', text: 'A 3D hospital horror game with weapons, a shop, a second level in the caves and online co-op.' },
   { date: '2026-12-15', game: 'tclark-is-watching', title: 'TClark is Watching v2', text: 'The new version, made in Unity, with Easy, Normal and Hard modes and a leaderboard.' },
   { date: '2026-12-12', game: 'five-nights-at-tclarks', title: "Five Nights at TClark's launches", text: 'Survive five nights of security duty while TClark and friends roam the school.' }
 ];
