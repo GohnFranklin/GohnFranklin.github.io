@@ -2,7 +2,7 @@
 
 // The Google Apps Script web app that stores ratings, comments and play counts.
 // Leave it empty and the site still works, just without those three features.
-const API_URL = '';
+const API_URL = 'https://script.google.com/macros/s/AKfycbzUb3ezESJ0Jm14rdYRSixYGE1Gkgkkc-eC7MBJI-bmbCksjJ8jE_cFX5SjOFEdw7U-HA/exec';
 const SITE_URL = 'https://sites.google.com/view/cool-stuff-123';
 
 // To add a game, copy one of these blocks and fill it in.
