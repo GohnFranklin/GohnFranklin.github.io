@@ -432,7 +432,10 @@ function share(g) {
   };
 }
 
+// A late server reply must not draw one game's numbers onto another game's page.
+const onPage = g => decodeURIComponent(location.hash) === "#/game/" + g.id;
 function renderRating(g) {
+  if (!onPage(g)) return;
   const el = $('#ratingPanel');
   if (!el) return;
   if (!API_URL) { el.innerHTML = '<h3>Rating</h3><p class="note">Ratings are coming soon.</p>'; return; }
@@ -469,6 +472,7 @@ function renderRating(g) {
 }
 
 function renderInfo(g) {
+  if (!onPage(g)) return;
   const el = $('#info');
   if (!el) return;
   el.innerHTML = `
@@ -498,7 +502,7 @@ async function renderComments(g) {
   let comments = [];
   const drawComments = () => {
     const list = $('#commentList');
-    if (!list) return;
+    if (!list || !onPage(g)) return;
     list.innerHTML = comments.length ? comments.map(c => `
       <div class="comment"><b>${esc(c.name)}</b> <small>${timeAgo(c.time)}</small><p>${esc(c.text)}</p></div>`).join('')
       : '<p class="note">No comments yet. Be the first.</p>';
@@ -528,7 +532,7 @@ async function renderComments(g) {
     comments = d.comments || [];
     drawComments();
     if (statsLoaded) updateCommentCount(g);
-  } catch (e) { $('#commentList').innerHTML = '<p class="note">Comments could not load right now.</p>'; }
+  } catch (e) { if (onPage(g)) $('#commentList').innerHTML = '<p class="note">Comments could not load right now.</p>'; }
 }
 
 /* ---------- global events ---------- */
