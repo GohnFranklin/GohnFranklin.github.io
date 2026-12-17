@@ -9,6 +9,40 @@ const SITE_URL = 'https://sites.google.com/view/cool-stuff-123';
 // The game with the newest "updated" (or "added") date is shown at the top of the home page.
 const GAMES = [
   {
+    id: 'escape-the-tclark-rooms',
+    title: 'Escape the TClark Rooms',
+    url: '/escape-the-tclark-rooms/',
+    page: 'escape-the-tclark-rooms',
+    cover: 'img/rooms.webp',
+    tags: ['Horror', 'Survival', 'Multiplayer'],
+    label: 'New',
+    added: '2026-12-16',
+    version: 'v1',
+    engine: 'HTML5 (3D)',
+    aspect: '16 / 9',
+    tagline: 'No exit, only down. Get through four levels of endless yellow rooms with TClark on your trail.',
+    about: 'Complete each level\'s objective, then find the green exit door to go deeper. Tack, TClark, Kelly and Bonomi roam the halls. They hear you sprint, chase you on sight and search where they last saw you. Hide in lockers and break line of sight.',
+    features: ['4 levels, each with its own objective', 'Monster database and level select', 'Online multiplayer with a room code', 'Stamina, flashlight and hiding lockers'],
+    controls: [['WASD', 'Move'], ['Shift', 'Sprint (noisy)'], ['Mouse / arrows', 'Look around'], ['E', 'Interact or hide'], ['F', 'Flashlight'], ['C', 'Crouch'], ['O', 'Settings'], ['Esc', 'Pause']]
+  },
+  {
+    id: 'tclark-clicker',
+    title: 'TClark Clicker',
+    url: '/t-clark-clicker/',
+    page: 'tclark-clicker',
+    cover: 'img/clicker.webp',
+    tags: ['Clicker', 'Idle'],
+    label: 'New',
+    added: '2026-12-16',
+    version: 'v1',
+    engine: 'HTML5',
+    aspect: '16 / 10',
+    tagline: 'Poke TClark for TCoins, hire his friends and build an empire.',
+    about: 'Every poke earns TCoins. Spend them on Bonomi, Tack, Kelly and even more TClarks to earn TCoins every second, buy upgrades, and keep going until you open The Rift.',
+    features: ['Buildings that earn TCoins while you wait', 'Upgrades and The Rift', 'Saves automatically, with export'],
+    controls: [['Mouse', 'Poke TClark, buy buildings and upgrades']]
+  },
+  {
     id: 'tclark-is-watching',
     title: 'TClark is Watching',
     url: '/',
@@ -47,6 +81,8 @@ const GAMES = [
 
 // Newest first. Shown in "Updates" on the home page.
 const UPDATES = [
+  { date: '2026-12-16', game: 'escape-the-tclark-rooms', title: 'Escape the TClark Rooms is out', text: 'Four levels of yellow rooms, four monsters and online multiplayer.' },
+  { date: '2026-12-16', game: 'tclark-clicker', title: 'TClark Clicker is out', text: 'Poke TClark, earn TCoins and hire Bonomi, Tack and Kelly.' },
   { date: '2026-12-16', game: 'five-nights-at-tclarks', title: "Five Nights at TClark's v1.2.2", text: 'Custom Night, an ending video after Night 5, number keys for cameras and a new threat: Bonomi.' },
   { date: '2026-12-15', game: 'tclark-is-watching', title: 'TClark is Watching v2', text: 'The new version, made in Unity, with Easy, Normal and Hard modes and a leaderboard.' },
   { date: '2026-12-12', game: 'five-nights-at-tclarks', title: "Five Nights at TClark's is out", text: 'Survive five nights of security duty while TClark and friends roam the school.' }
