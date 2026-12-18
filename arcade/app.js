@@ -9,6 +9,23 @@ const SITE_URL = 'https://sites.google.com/view/cool-stuff-123';
 // The game with the newest "updated" (or "added") date is shown at the top of the home page.
 const GAMES = [
   {
+    id: 'tclark-smackdown',
+    title: 'TClark Smackdown!',
+    url: '/t-clark-smackdown/',
+    page: 'tclark-smackdown',
+    cover: 'img/smackdown.webp',
+    tags: ['Fighting', 'Multiplayer'],
+    label: 'New',
+    added: '2026-12-17',
+    version: 'v1.0',
+    engine: 'Unity',
+    aspect: '16 / 10',
+    tagline: 'Up to 4 players on one computer. Knock everyone off the stage.',
+    about: 'A platform fighter made for Chromebooks. Share the keyboard or plug in gamepads, fill empty slots with CPU fighters, and smack each other around with attacks, specials, charged smash attacks, shields and dodges. Practice in Training or take on bots.',
+    features: ['Up to 4 players on one computer', 'VS Bots and Training modes', 'Smash attacks, specials, shields and air dodges', 'Keyboard, gamepad or mouse'],
+    controls: [['A / D, S', 'P1: move, crouch (P2: arrows)'], ['W', 'P1: jump (P2: Up)'], ['F / G', 'P1: attack / special (P2: K / L)'], ['R + direction', 'P1: smash attack (P2: O)'], ['H or Left Shift', 'P1: shield / dodge (P2: ; or Right Shift)'], ['Gamepad', 'Stick to move, A jump, X attack, B special'], ['Esc', 'Pause']]
+  },
+  {
     id: 'christopher-kart',
     title: 'Christopher Kart',
     url: '/christopher-kart-3d/',
@@ -98,6 +115,7 @@ const GAMES = [
 
 // Newest first. Shown in "Updates" on the home page.
 const UPDATES = [
+  { date: '2026-12-17', game: 'tclark-smackdown', title: 'TClark Smackdown! is out', text: 'A platform fighter for up to 4 players on one computer, with bots and a training mode.' },
   { date: '2026-12-17', game: 'christopher-kart', title: 'Christopher Kart is out', text: 'Race teachers around Christopher High on five tracks, with items, loops and multiplayer.' },
   { date: '2026-12-16', game: 'escape-the-tclark-rooms', title: 'Escape the TClark Rooms is out', text: 'Four levels of yellow rooms, four monsters and online multiplayer.' },
   { date: '2026-12-16', game: 'tclark-clicker', title: 'TClark Clicker is out', text: 'Poke TClark, earn TCoins and hire Bonomi, Tack and Kelly.' },
