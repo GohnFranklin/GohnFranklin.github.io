@@ -9,6 +9,23 @@ const SITE_URL = 'https://sites.google.com/view/cool-stuff-123';
 // The game with the newest "updated" (or "added") date is shown at the top of the home page.
 const GAMES = [
   {
+    id: 'christopher-kart',
+    title: 'Christopher Kart',
+    url: '/christopher-kart-3d/',
+    page: 'christopher-kart',
+    cover: 'img/kart.webp',
+    tags: ['Racing', 'Multiplayer'],
+    label: 'New',
+    added: '2026-12-17',
+    version: 'v1',
+    engine: 'HTML5 (3D)',
+    aspect: '4 / 3',
+    tagline: "Christopher High's Grand Prix. Pick a teacher, build your kart and race for first.",
+    about: 'Race as Horning, Rose, Trejo, Pirnik, Zhang, Chen, TClark or Kelly across five tracks around the school, from the Front Lawn to the Gym Floor, with bridges, flyovers and loop-the-loops. Grab items, boost past the pack and win three laps.',
+    features: ['8 racers and 5 tracks', 'Build your own kart', 'Items, boosts and loop-the-loops', 'Multiplayer lobby', 'RC Garage drift track'],
+    controls: [['Arrows / WASD', 'Drive and steer'], ['Space / E', 'Use your item'], ['P', 'Pause'], ['N', 'Mute the music'], ['RC Garage', 'Turn hard at speed to drift']]
+  },
+  {
     id: 'escape-the-tclark-rooms',
     title: 'Escape the TClark Rooms',
     url: '/escape-the-tclark-rooms/',
@@ -81,6 +98,7 @@ const GAMES = [
 
 // Newest first. Shown in "Updates" on the home page.
 const UPDATES = [
+  { date: '2026-12-17', game: 'christopher-kart', title: 'Christopher Kart is out', text: 'Race teachers around Christopher High on five tracks, with items, loops and multiplayer.' },
   { date: '2026-12-16', game: 'escape-the-tclark-rooms', title: 'Escape the TClark Rooms is out', text: 'Four levels of yellow rooms, four monsters and online multiplayer.' },
   { date: '2026-12-16', game: 'tclark-clicker', title: 'TClark Clicker is out', text: 'Poke TClark, earn TCoins and hire Bonomi, Tack and Kelly.' },
   { date: '2026-12-16', game: 'five-nights-at-tclarks', title: "Five Nights at TClark's v1.2.2", text: 'Custom Night, an ending video after Night 5, number keys for cameras and a new threat: Bonomi.' },
